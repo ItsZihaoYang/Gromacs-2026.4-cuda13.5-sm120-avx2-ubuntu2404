@@ -6,7 +6,7 @@
 
 ---
 
-## 📦 Release 文件说明
+## Release 文件说明
 
 在 GitHub Releases 页面通常包含以下 3 个文件：
 
@@ -18,7 +18,7 @@
 
 ---
 
-## ✅ 环境与兼容性要求
+## 环境与兼容性要求
 
 * **显卡（必须匹配架构）**：仅面向 **Blackwell `sm_120`** 编译（例如 **RTX 5070 Ti**）。在较旧架构（如 RTX 40 系列 `sm_89`）上通常无法直接运行。
 * **CPU**：支持 **AVX2** 的 x86_64 处理器（不要求 AVX-512；本包使用 `AVX2_256` 构建，兼容 AMD Ryzen 9 5950X 等 Zen 3 处理器）。
@@ -30,7 +30,7 @@
 
 ---
 
-## ⚙️ 构建参数一览
+## 构建参数一览
 
 | CMake / 构建选项 | 取值 |
 | :--- | :--- |
@@ -49,7 +49,7 @@
 
 ---
 
-## 🚀 安装步骤
+## 安装步骤
 
 ### 1. 确认 WSL2 GPU 直通与驱动版本
 
@@ -112,7 +112,7 @@ ldd /usr/local/gromacs/bin/gmx | grep -E "cuda|cufft|fftw|gomp|not found"
 
 ---
 
-## 💻 使用方法
+## 使用方法
 
 ### 推荐生产模拟命令（全 GPU 卸载）
 
@@ -152,7 +152,7 @@ gmx dump -s step7_production.tpr 2>/dev/null | grep -A 3 "box (3x3):"
 
 ---
 
-## 📊 基准测试参考
+## 基准测试参考
 
 测试体系：约 12.8 万原子（`dt = 0.002 ps`，全 GPU 卸载：`-nb gpu -pme gpu -bonded gpu -update gpu`），运行环境为 WSL2 Ubuntu 24.04 + Ryzen 9 5950X + RTX 5070 Ti。*(实际速度会随体系大小、力场、盒型及前后台负载变化。)*
 
@@ -175,7 +175,7 @@ gmx dump -s step7_production.tpr 2>/dev/null | grep -A 3 "box (3x3):"
 
 ---
 
-## 🔧 常见问题排查
+## 常见问题排查
 
 * **报错 `error while loading shared libraries: libcudart/libcufft/libfftw3...`**
   确认已按步骤安装 `cuda-toolkit-13-5` 与 `libfftw3-dev`，且已执行 `source ~/.bashrc` 使 `LD_LIBRARY_PATH` 包含 `/usr/local/cuda/lib64`。
@@ -188,7 +188,7 @@ gmx dump -s step7_production.tpr 2>/dev/null | grep -A 3 "box (3x3):"
 
 ---
 
-## 🗑 卸载方法
+## 卸载方法
 
 ```bash
 sudo rm -rf /usr/local/gromacs
@@ -198,7 +198,7 @@ sudo rm -rf /usr/local/gromacs
 
 ---
 
-## 📌 许可与免责声明
+## 许可与免责声明
 
 * GROMACS 为开源分子动力学软件，相关权利与许可遵循官方开源协议。
 * 本预编译包仅供个人学习与科研环境快速部署参考；在用于正式科研计算前，建议先运行短测试核对体系能量、温度、压强与报错日志均无异常。
